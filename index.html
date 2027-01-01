@@ -1,0 +1,315 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>MakeOver Gate</title>
+<meta name="robots" content="noindex"><meta name="referrer" content="no-referrer"><link rel="icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0M4NDcxQiIvPjxwYXRoIGQ9Ik0xMjAgNDAwVjE1MGgyNzJ2MjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzQiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNDUiIHI9IjQ0IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE3NiA0MDBjMC02MCAzNC05MiA4MC05MnM4MCAzMiA4MCA5MnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4K"><link rel="apple-touch-icon" href="data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCA1MTIgNTEyIj48cmVjdCB3aWR0aD0iNTEyIiBoZWlnaHQ9IjUxMiIgZmlsbD0iI0M4NDcxQiIvPjxwYXRoIGQ9Ik0xMjAgNDAwVjE1MGgyNzJ2MjUwIiBmaWxsPSJub25lIiBzdHJva2U9IiNmZmYiIHN0cm9rZS13aWR0aD0iMzQiLz48Y2lyY2xlIGN4PSIyNTYiIGN5PSIyNDUiIHI9IjQ0IiBmaWxsPSIjZmZmIi8+PHBhdGggZD0iTTE3NiA0MDBjMC02MCAzNC05MiA4MC05MnM4MCAzMiA4MCA5MnoiIGZpbGw9IiNmZmYiLz48L3N2Zz4K"><meta name="theme-color" content="#1b1b1d">
+<style>:root{--bg:#f3f2f0;--card:#fff;--ink:#1b1b1d;--dim:#65625e;--line:#dcd9d4;--brand:#c8471b;--in:#157347;--out:#1d5fa8;--bad:#b3261e;color-scheme:light}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 system-ui,"Noto Sans","Noto Sans Devanagari",sans-serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+.load{padding:40vh 20px;text-align:center;color:var(--dim)}
+h1{font-size:26px;line-height:1.15;margin:0}h2{font-size:19px;margin:0}
+.bar{background:#1b1b1d;color:#fff;padding:calc(12px + env(safe-area-inset-top)) 16px 12px;display:flex;align-items:center;gap:12px}
+.bar b{font-size:18px}.bar small{display:block;color:#c9c5bf}.bar button{margin-left:auto;background:none;border:1px solid #65625e;border-radius:8px;color:#fff;padding:8px 12px}
+.tabs{display:flex;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:3}
+.tabs button{flex:1;border:0;background:none;padding:14px 4px;font-weight:600;color:var(--dim);border-bottom:3px solid transparent}.tabs [aria-current]{color:var(--ink);border-color:var(--brand)}
+main{max-width:1100px;margin:auto;padding:16px;display:grid;gap:16px}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:11px 16px;min-height:46px;font-weight:600}
+.btn.p{background:var(--brand);border-color:var(--brand);color:#fff}.btn.in{background:var(--in);color:#fff;border:0}.btn.out{background:var(--out);color:#fff;border:0}.btn.bad{color:var(--bad)}.btn.big{width:100%;padding:18px;font-size:21px;border-radius:14px}.btn:disabled{opacity:.5}
+.btn.sm{min-height:38px;padding:6px 12px;font-size:14px}
+label{display:grid;gap:5px;font-weight:600;font-size:14px;color:var(--dim)}
+input,select{width:100%;padding:11px;border:1px solid #aaa69f;border-radius:9px;background:var(--card);font-size:16px;color:var(--ink);min-height:46px;font-weight:400}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}.row>label{flex:1 1 130px}.stack{display:grid;gap:12px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px}
+/* numbers strip */
+.nums{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));background:var(--card);border:1px solid var(--line);border-radius:12px}
+.nums div{padding:12px 14px}.nums b{display:block;font-size:30px;line-height:1.1;font-variant-numeric:tabular-nums}.nums span{font-size:14px;color:var(--dim)}
+.list{background:var(--card);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.item{display:flex;gap:12px;align-items:center;padding:10px 12px;border:0;border-bottom:1px solid var(--line);width:100%;background:none;text-align:left}.item:last-child{border-bottom:0}
+.item img,.ph{width:54px;height:54px;object-fit:cover;border-radius:8px;background:#ddd;flex:none}.item>div{flex:1}.item .t{flex:none;text-align:right;font-variant-numeric:tabular-nums;font-size:14px}
+.item small{color:var(--dim);display:block}.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:6px;padding:1px 7px;background:#eceae6;margin:3px 4px 0 0}.tag.g{background:#dcefe4;color:#0c5132}.tag.r{background:#f9deda;color:#8c1d18}.tag.o{background:#fbe8d0;color:#7a4300}
+.empty{padding:26px 18px;text-align:center;color:var(--dim)}
+.scroll{overflow-x:auto}table{border-collapse:collapse;font-size:14px;font-variant-numeric:tabular-nums;width:100%}th,td{padding:8px 9px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}th:first-child,td:first-child{text-align:left;position:sticky;left:0;background:var(--card)}th{color:var(--dim)}td.z{color:var(--bad);font-weight:700}
+.hint{color:var(--dim);font-size:14px;margin:0}
+/* camera */
+.cam{position:fixed;inset:0;background:#111;color:#fff;display:flex;flex-direction:column}
+.cam video{flex:1;min-height:0;width:100%;object-fit:cover;background:#222}.cam .top{padding:calc(10px + env(safe-area-inset-top)) 14px 10px;display:flex;align-items:center;gap:10px;background:#1b1b1d}.cam .top b{font-size:18px;display:block}.cam .top small{color:#c9c5bf}
+.gps{margin-left:auto;font-size:14px;font-weight:600;padding:5px 10px;border-radius:8px;background:#7a4300;flex:none}.gps.ok{background:var(--in)}
+.cam .foot{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:14px 18px calc(16px + env(safe-area-inset-bottom));background:#1b1b1d}
+.cam .foot button.s{background:none;border:1px solid #65625e;border-radius:10px;color:#fff;min-height:52px;padding:8px 12px;font-weight:600}
+.shut{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:var(--brand);margin:0 18px}.shut:disabled{opacity:.4}
+.say{position:absolute;left:14px;right:14px;bottom:130px;text-align:center;background:rgba(17,17,17,.78);padding:9px 12px;border-radius:10px;font-weight:600}
+.cue{position:absolute;left:0;right:0;top:18%;text-align:center;pointer-events:none}.cue b{display:block;font-size:150px;line-height:1;color:#fff;text-shadow:0 0 14px #000,0 0 4px #000}.cue span{display:inline-block;margin-top:8px;background:rgba(17,17,17,.82);padding:9px 14px;border-radius:10px;font-weight:700;font-size:18px}
+/* sheet */
+#sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:end;justify-content:center}
+#sheet>div{background:var(--card);width:100%;max-width:560px;max-height:94dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:10px}.pair figure{margin:0;position:relative}.pair img,.none{width:100%;aspect-ratio:3/4;max-height:42dvh;object-fit:cover;border-radius:10px;background:#ddd;display:block}.none{display:grid;place-items:center;color:var(--dim)}.pair figcaption{font-size:14px;color:var(--dim);padding-top:4px}
+.who{font-size:32px;font-weight:800;line-height:1.1}.three{display:grid;gap:10px}
+#toast{position:fixed;left:16px;right:16px;bottom:calc(24px + env(safe-area-inset-bottom));z-index:20;margin:auto;max-width:480px;padding:16px;border-radius:12px;background:#1b1b1d;color:#fff;font-weight:700;font-size:18px;text-align:center}#toast.in{background:var(--in)}#toast.out{background:var(--out)}#toast.bad{background:var(--bad)}
+@media(min-width:700px){#sheet{align-items:center}#sheet>div{border-radius:18px}.two{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}}
+</style></head><body><div id="app"><p class="load">MakeOver Gate…</p></div><div id="sheet" hidden></div><div id="toast" role="status" hidden></div>
+<script>window.GATE_API = "https://qgaypcbgjmmfgjxxoluu.supabase.co/functions/v1/gate";
+"use strict";
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const h = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { v == null ? localStorage.removeItem(k) : localStorage.setItem(k, v); } catch {} } };
+const TZ = "Asia/Kolkata";
+const tm = (d) => d ? new Date(d).toLocaleTimeString("en-IN", { timeZone: TZ, hour: "numeric", minute: "2-digit" }) : "–";
+const ymd = (d) => new Date(d).toLocaleDateString("en-CA", { timeZone: TZ });
+const dm = (s) => new Date(s + "T12:00:00Z").toLocaleDateString("en-IN", { day: "numeric", month: "short", timeZone: "UTC" });
+const TR = { helper: "Helper", tile: "Tile Mason", mason: "Mason" }, HI = { helper: "हेल्पर", tile: "टाइल मिस्त्री", mason: "मिस्त्री" };
+let ME = null;
+
+/* A signing key made on this phone. It is stored non-extractable, so it cannot be copied to another phone. */
+const keyDb = (mode, f) => new Promise((ok, no) => { const o = indexedDB.open("gate", 1); o.onupgradeneeded = () => o.result.createObjectStore("k"); o.onerror = () => no(o.error); o.onsuccess = () => { const t = o.result.transaction("k", mode), q = f(t.objectStore("k")); t.oncomplete = () => { ok(q.result); o.result.close(); }; t.onerror = () => no(t.error); }; });
+let KEY;
+async function newKey() { const k = await crypto.subtle.generateKey({ name: "ECDSA", namedCurve: "P-256" }, false, ["sign", "verify"]); await keyDb("readwrite", (s) => s.put(k.privateKey, "k")); KEY = k.privateKey; const p = await crypto.subtle.exportKey("jwk", k.publicKey); return { x: p.x, y: p.y }; }
+async function sigFor(body) { if (KEY === undefined) KEY = await keyDb("readonly", (s) => s.get("k")).catch(() => null) || null; if (!KEY) return ""; const s = new Uint8Array(await crypto.subtle.sign({ name: "ECDSA", hash: "SHA-256" }, KEY, new TextEncoder().encode(body))); return btoa(String.fromCharCode(...s)); }
+async function api(a, b = {}) {
+  let r, j;
+  const c = new AbortController(), t = setTimeout(() => c.abort(), 30000);
+  const body = JSON.stringify({ a, token: store.get("gate"), ...b });
+  try { const s = await sigFor(body); r = await fetch(window.GATE_API, { method: "POST", headers: { "Content-Type": "application/json", ...(s && { "x-sig": s }) }, body, signal: c.signal }); j = await r.json(); }
+  catch { throw Object.assign(new Error("No internet. Nothing was saved. Try again. / इंटरनेट नहीं है"), { code: "net" }); } finally { clearTimeout(t); }
+  if (!r.ok) { if (j.code === "login") { store.set("gate", null); stopCam(); start(); } throw Object.assign(new Error(j.error || "Something went wrong."), j); }
+  return j;
+}
+let tt; function toast(m, cls = "", ms = 2600) { const t = $("#toast"); t.textContent = m; t.className = cls; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, ms); }
+const oops = (e) => toast(e.message, "bad", 4500);
+function sheet(html) { const s = $("#sheet"); s.innerHTML = `<div role="dialog" aria-modal="true">${html}</div>`; s.hidden = false; $$("[data-x]", s).forEach((b) => b.onclick = shut); return s; }
+function shut() { delete $("#sheet").dataset.lock; $("#sheet").hidden = true; $("#sheet").innerHTML = ""; }
+$("#sheet").addEventListener("click", (e) => { if (e.target.id === "sheet" && !e.target.dataset.lock) shut(); });
+const busy = (b, f) => async (e) => { e?.preventDefault?.(); if (b.disabled) return; b.disabled = true; try { await f(); } catch (x) { oops(x); } finally { b.disabled = false; } };
+
+/* ---------- start & sign in ---------- */
+async function start() {
+  const m = /^#(join|owner)=([0-9a-f]+)$/.exec(location.hash);
+  if (m) {
+    history.replaceState(null, "", location.pathname);
+    if (m[1] === "owner") return ownerSetup(m[2]);
+    return joinPage(m[2]);
+  }
+  if (!store.get("gate")) return loginPage();
+  try { ME = await api("me"); } catch (e) { if (e.code !== "login") $("#app").innerHTML = `<p class="load">${h(e.message)}<br><br><button class="btn p" onclick="start()">Try again</button></p>`; return; }
+  ME.role === "owner" ? ownerApp() : camPage();
+}
+function joinPage(code) { // a tap is needed, so a link preview can never use up the link
+  $("#app").innerHTML = `<div class="bar"><b>MakeOver Gate</b></div><main><h1>Use this phone for attendance?</h1><p>This link works on one phone only.<br>यह लिंक सिर्फ एक फोन पर चलेगा।</p><button class="btn p big" id="j">Yes, use this phone / हाँ</button></main>`;
+  $("#j").onclick = busy($("#j"), async () => { const r = await api("join", { code, key: await newKey() }); navigator.storage?.persist?.().catch(() => {}); store.set("gate", r.token); start(); });
+}
+function ownerSetup(code) {
+  $("#app").innerHTML = `<div class="bar"><b>MakeOver Gate</b></div><main><form class="card stack" id="f"><h1>Set your owner password</h1><p class="hint">Use it to open the owner view on any phone or laptop. Keep it away from supervisors.</p><label>New password (8+ characters)<input id="p" type="password" autocomplete="new-password" minlength="8" required></label><button class="btn p">Save and open</button></form></main>`;
+  $("#f").onsubmit = (e) => busy($("#f button"), async () => { store.set("gate", (await api("setup", { code, password: $("#p").value })).token); start(); })(e);
+}
+function loginPage() {
+  $("#app").innerHTML = `<div class="bar"><b>MakeOver Gate</b></div><main><div class="card stack"><h2>Supervisor / सुपरवाइज़र</h2><p style="margin:0">Open the link the office sent you on WhatsApp.<br>ऑफिस से WhatsApp पर आया लिंक खोलें।</p></div><form class="card stack" id="f"><h2>Owner</h2><label>Password<input id="p" type="password" autocomplete="current-password" required></label><button class="btn p">Open</button></form></main>`;
+  $("#f").onsubmit = (e) => busy($("#f button"), async () => { store.set("gate", (await api("login", { password: $("#p").value })).token); start(); })(e);
+}
+
+/* ---------- supervisor: camera ---------- */
+const CDN = "https://cdn.jsdelivr.net/npm/@vladmandic/face-api@1.7.13/";
+const CDN2 = "https://cdn.jsdelivr.net/npm/@vladmandic/human-models@3.0.4/models/faceres.json";
+let faceP, second, stream, watch, pos = null, facing = store.get("facing") || "environment", wake;
+const loadFace = () => faceP ||= (async () => {
+  if (!window.faceapi) await new Promise((ok, no) => { const s = document.createElement("script"); s.src = CDN + "dist/face-api.js"; s.onload = ok; s.onerror = no; document.head.append(s); });
+  const n = faceapi.nets; try { await faceapi.tf.setBackend("webgl"); } catch {} await faceapi.tf.ready();
+  await Promise.all([n.tinyFaceDetector, n.faceLandmark68Net, n.faceRecognitionNet].map((x) => x.loadFromUri(CDN + "model/")));
+  second = await faceapi.tf.loadGraphModel(CDN2);
+  const c = document.createElement("canvas"); c.width = c.height = 160; c.getContext("2d").fillRect(0, 0, 160, 160); await faceapi.detectSingleFace(c, new faceapi.TinyFaceDetectorOptions()); await faceapi.computeFaceDescriptor(c); await faceapi.detectFaceLandmarks(c);
+  for (const z of [224, 416]) await faceapi.detectAllFaces(c, new faceapi.TinyFaceDetectorOptions({ inputSize: z })); // first run is slow, so it happens here and not on a worker
+  await secondOf([{ c, lm: { positions: Array.from({ length: 68 }, (_, i) => ({ x: 40 + (i * 37) % 80, y: 40 + (i * 53) % 80 })) } }]);
+})().catch((e) => { faceP = null; throw e; });
+
+function stopCam() { stream?.getTracks().forEach((t) => t.stop()); stream = null; if (watch != null) navigator.geolocation.clearWatch(watch); watch = null; pos = null; wake?.release?.().catch(() => {}); wake = null; }
+async function camPage() {
+  $("#app").innerHTML = `<div class="cam"><div class="top"><div><b>${h(ME.site?.name || "No site")}</b><small>${h(ME.name)}</small></div><span class="gps" id="gps">GPS…</span></div><video id="v" playsinline muted autoplay></video><div class="cue" id="cue" hidden></div><div class="say" id="say">Getting ready… / तैयार हो रहा है…</div><div class="foot"><button class="s" id="ls">Today's list<br>आज की लिस्ट</button><button class="shut" id="go" aria-label="Start check" disabled></button><button class="s" id="fl">Turn camera<br>कैमरा बदलें</button></div></div>`;
+  $("#ls").onclick = () => { stopCam(); listPage(); };
+  $("#fl").onclick = () => { facing = facing === "user" ? "environment" : "user"; store.set("facing", facing); openCam().catch(() => {}); };
+  $("#go").onclick = snap;
+  const say = (t) => { const s = $("#say"); if (s) { s.hidden = !t; s.textContent = t || ""; } };
+  const gps = () => { const g = $("#gps"); if (!g) return; const ok = pos && Date.now() - pos.t < 180000 && pos.acc <= 200; g.className = "gps" + (ok ? " ok" : ""); g.textContent = ok ? "GPS on" : pos ? "GPS weak" : "GPS…"; };
+  if (watch == null) watch = navigator.geolocation.watchPosition((p) => { pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; gps(); }, (e) => { if (e.code === 1) { say("Allow location for this app, then reopen. / लोकेशन चालू करें"); const g = $("#gps"); if (g) g.textContent = "GPS off"; } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
+  try { await openCam(); } catch { return say("Allow the camera for this app, then reopen. / कैमरा चालू करें"); }
+  try { wake = await navigator.wakeLock?.request("screen"); } catch {}
+  try { say("Loading face check (first time only, about 14 MB)… / रुकिए…"); await loadFace(); } catch { say("Face check did not load. Check internet and reopen."); return; }
+  if (!$("#go")) return; $("#go").disabled = false; say("Press the button. The person turns his head as the arrow shows. / बटन दबाएँ, तीर की तरफ सिर घुमाएँ");
+}
+async function openCam() {
+  stream?.getTracks().forEach((t) => t.stop());
+  const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } } });
+  const v = $("#v"); if (!v) return s.getTracks().forEach((t) => t.stop()); stream = s; v.srcObject = s; v.style.transform = facing === "user" ? "scaleX(-1)" : ""; await v.play().catch(() => {});
+}
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $(".cam") && stream && !stream.active) openCam().catch(() => {}); });
+
+const freshPos = () => new Promise((ok, no) => { if (pos && Date.now() - pos.t < 45000) return ok(pos); navigator.geolocation.getCurrentPosition((p) => ok(pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }), () => pos && Date.now() - pos.t < 180000 ? ok(pos) : no(new Error("Location not found. Turn on GPS and try again. / GPS चालू करें")), { enableHighAccuracy: true, maximumAge: 45000, timeout: 12000 }); });
+const sleep = (t) => new Promise((r) => setTimeout(r, t));
+let running = false;
+const cue = (big, small, dir) => { const c = $("#cue"); if (!c) return; c.hidden = !big; c.dataset.dir = dir || ""; c.innerHTML = `<b>${big || ""}</b><span>${small || ""}</span>`; };
+/* one look at the video: the main face, its 68 points, and the numbers that tell a turned head from a tilted picture */
+async function look() {
+  const find = (z) => faceapi.detectAllFaces(c, new faceapi.TinyFaceDetectorOptions({ inputSize: z, scoreThreshold: .3 }));
+  const v = $("#v"), k = Math.min(1, 800 / Math.max(v.videoWidth, v.videoHeight)), c = document.createElement("canvas"); c.width = v.videoWidth * k; c.height = v.videoHeight * k; c.getContext("2d").drawImage(v, 0, 0, c.width, c.height);
+  const t = performance.now(); let fs = await find(224); if (!fs.length) fs = await find(416); if (!fs.length) return { t, c };
+  fs.sort((a, b) => b.box.area - a.box.area); const d = fs[0], crowd = fs[1] && fs[1].box.area > d.box.area * .45;
+  const [img] = await faceapi.extractFaces(c, [d.box]), lm = await faceapi.detectFaceLandmarks(img), q = lm.shiftBy(d.box.x, d.box.y), P = q.positions, mid = (a, b) => ({ x: (P[a].x + P[b].x) / 2, y: (P[a].y + P[b].y) / 2 });
+  const L = mid(36, 39), R = mid(42, 45), n = P[30], h1 = Math.hypot(n.x - P[2].x, n.y - P[2].y), h2 = Math.hypot(n.x - P[14].x, n.y - P[14].y), r1 = (x) => Math.round(x * 10) / 10;
+  return { t, c, crowd, w: d.box.width, lm: q, yaw: (h1 - h2) / (h1 + h2), eye: ((n.x - L.x) / Math.max(1, R.x - L.x) - .5) * 2, row: [Math.round(t), P[2].x, P[2].y, P[14].x, P[14].y, n.x, n.y, L.x, L.y, R.x, R.y].map(r1) };
+}
+async function faceOf(o) { const [img] = await faceapi.extractFaces(o.c, [o.lm.align()]); return Array.from(await faceapi.computeFaceDescriptor(img), (x) => Math.round(x * 1e4) / 1e4); }
+/* second opinion: eyes, nose and mouth are lined up first, then a different model describes the face */
+const FIT = [[76.6, 103.4], [147.1, 103], [112.1, 143.5], [83.1, 184.7], [141.5, 184.4]];
+async function secondOf(list) {
+  const sum = new Float32Array(1024);
+  for (const o of list) {
+    const P = o.lm.positions, av = (a, b) => { let x = 0, y = 0; for (let i = a; i <= b; i++) { x += P[i].x; y += P[i].y; } return [x / (b - a + 1), y / (b - a + 1)]; }, mid = (a) => [a.reduce((s, p) => s + p[0], 0) / 5, a.reduce((s, p) => s + p[1], 0) / 5];
+    const src = [av(36, 41), av(42, 47), [P[30].x, P[30].y], [P[48].x, P[48].y], [P[54].x, P[54].y]], m = mid(src), n = mid(FIT); let a = 0, b = 0, d = 0;
+    src.forEach((p, i) => { const x = p[0] - m[0], y = p[1] - m[1], u = FIT[i][0] - n[0], v = FIT[i][1] - n[1]; a += x * u + y * v; b += x * v - y * u; d += x * x + y * y; }); a /= d; b /= d;
+    const c = document.createElement("canvas"); c.width = c.height = 224; const g = c.getContext("2d"); g.setTransform(a, b, -b, a, n[0] - a * m[0] + b * m[1], n[1] - b * m[0] - a * m[1]); g.imageSmoothingQuality = "high"; g.drawImage(o.c, 0, 0);
+    const tf = faceapi.tf, r = tf.tidy(() => { const t = tf.browser.fromPixels(c).toFloat(), one = (x) => { let q = second.execute(x.expandDims(0)); if (Array.isArray(q)) q = q.sort((p, k) => k.size - p.size)[0]; return q.flatten(); }, v = one(t).add(one(t.reverse(1))); return v.div(v.norm()); });
+    (await r.data()).forEach((x, i) => sum[i] += x / list.length); r.dispose();
+  }
+  return Array.from(sum, (x) => Math.round(x * 1e4) / 1e4);
+}
+class Fail extends Error {}
+async function snap() {
+  const go = $("#go"); if (running || go.disabled || !$("#v").videoWidth) return; running = true; go.disabled = true; say2("");
+  try {
+    cue("…"); const p = await freshPos(), k = await api("begin", { lat: p.lat, lng: p.lng, acc: p.acc });
+    const until = performance.now() + 60000, trace = [], cues = [], front = [], back = []; let photo, y0 = 0, e0 = 0, lost = 0;
+    const step = async () => { // next look with a face in it
+      for (;;) { if (!$("#v")) throw new Fail(""); if (performance.now() > until) throw new Fail("Too slow. Start again. / फिर से करें"); const o = await look(); if (o.crowd) throw new Fail("One person at a time. / एक बार में एक आदमी"); if (o.lm) { lost = 0; trace.push(o.row); return o; }
+        lost ||= o.t; if (trace.length && o.t - trace.at(-1)[0] > 1500) throw new Fail("Face went out of the camera. Turn a little, slowly. / थोड़ा और धीरे घुमाएँ"); }
+    };
+    const reset = () => { front.length = trace.length = 0; y0 = e0 = 0; photo = null; };
+    cue("•", "Look straight / सीधा देखें");
+    while (front.length < 3) { const o = await step(); if (o.w < 90) { cue("•", "Come closer / पास आइए"); reset(); continue; } if (Math.abs(o.yaw) > .2 || Math.abs(o.eye) > .35) { cue("•", "Look straight / सीधा देखें"); reset(); continue; } if (front.length && o.t - trace.at(-2)[0] > 1000) { reset(); continue; } front.push(o); y0 += o.yaw / 3; e0 += o.eye / 3; if (!photo) { photo = document.createElement("canvas"); photo.width = o.c.width; photo.height = o.c.height; photo.getContext("2d").drawImage(o.c, 0, 0); } }
+    let centred = trace[0][0];
+    for (let i = 0; i < 3; i++) {
+      cue("•", "Look straight, wait / सीधा देखें, रुकें");
+      for (;;) { const o = await step(); if (Math.abs(o.yaw - y0) > .22) throw new Fail("Turn only after the arrow comes. / तीर आने के बाद घुमाएँ"); if (o.t - centred >= k.waits[i]) { cues.push(o.t); break; } }
+      const s = k.seq[i] === "L" ? -1 : 1, scr = facing === "user" ? -s : s, at = cues[i]; cue(scr < 0 ? "←" : "→", "Turn the head slowly this way / सिर धीरे इधर घुमाएँ", k.seq[i]);
+      for (;;) { const o = await step(), y = (o.yaw - y0) * s, e = (o.eye - e0) * s; if (y < -.25) throw new Fail("Turned the wrong way. Start again. / गलत तरफ घुमाया"); if (y >= .32 && e >= .32) break; if (o.t - at > 6500) throw new Fail("Head did not turn. Photos are not accepted. / सिर नहीं घूमा, फोटो नहीं चलेगी"); }
+      cue("•", "Good. Look straight / अब सीधा देखें");
+      for (;;) { const o = await step(); if (Math.abs(o.yaw - y0) < .14) { centred = o.t; break; } }
+    }
+    while (back.length < 2) { const o = await step(); if (Math.abs(o.yaw - y0) < .2) back.push(o); }
+    cue("…", "Checking / जाँच हो रही है");
+    const fd = [], bd = []; for (const o of front) fd.push(await faceOf(o)); for (const o of back) bd.push(await faceOf(o)); const two = await secondOf([front[1], back[0]]), pic = stamp(photo, k.at, p), r0 = (x) => Math.round(x), cu = cues.map(r0);
+    done(await api("finish", { ticket: k.ticket, front: fd, back: bd, second: two, trace, cues: cu, photo: pic.split(",")[1] }), k, pic);
+  } catch (e) { if (e.message) toast(e.message, "bad", 4500); if (!(e instanceof Fail) && !e.code) console.error(e); } finally { running = false; cue(""); if ($("#go")) $("#go").disabled = false; }
+}
+const say2 = (t) => { const s = $("#say"); if (s) { s.hidden = !t; s.textContent = t; } };
+function done(r, k, pic) {
+  if (r.decision === "refused") return toast(r.msg, "bad", 6000);
+  if (r.decision === "wait") return toast(`${r.label}: already marked just now / अभी हो चुका है`, "", 3000);
+  if (r.decision !== "new") return toast(`${r.label}: ${r.decision === "in" ? "IN / अंदर" : "OUT / बाहर"} ${tm(r.at)}`, r.decision, 3000);
+  sheet(`<div class="pair"><figure><img src="${pic}" alt="Photo just taken"></figure><div class="stack" style="align-content:center"><div class="who">New person</div><b>नया आदमी</b><p class="hint">Choose the work. An ID is given automatically.</p></div></div><div class="three">${Object.keys(TR).map((t) => `<button class="btn big p" data-t="${t}">${TR[t]} / ${HI[t]}</button>`).join("")}</div><button class="btn" data-x>Cancel / रद्द</button>`); $("#sheet").dataset.lock = 1;
+  $$("#sheet [data-t]").forEach((b) => b.onclick = async () => { const all = $$("#sheet button"); all.forEach((x) => x.disabled = true); try { const s = await api("create", { ticket: k.ticket, trade: b.dataset.t }); shut(); done(s); } catch (e) { all.forEach((x) => x.disabled = false); if (e.code !== "net" && e.code !== "server") shut(); oops(e); } });
+}
+function stamp(c, at, p) { // site, server time and GPS burned into the picture
+  const g = c.getContext("2d"), s = Math.max(13, Math.round(c.width / 34)), H = s * 3.1; g.fillStyle = "rgba(0,0,0,.62)"; g.fillRect(0, c.height - H, c.width, H); g.fillStyle = "#fff"; g.font = `600 ${s}px sans-serif`;
+  g.fillText(`${ME.site.name}`, s * .6, c.height - H + s * 1.25, c.width - s); g.fillText(`${new Date(at).toLocaleString("en-IN", { timeZone: TZ, day: "2-digit", month: "short", year: "numeric", hour: "numeric", minute: "2-digit" })}  ·  ${p.lat.toFixed(5)}, ${p.lng.toFixed(5)}`, s * .6, c.height - s * .65, c.width - s);
+  return c.toDataURL("image/jpeg", .72);
+}
+async function listPage() {
+  $("#app").innerHTML = `<div class="bar"><div><b>${h(ME.site?.name)}</b><small>Today / आज</small></div><button id="bk">Camera / कैमरा</button></div><main id="m"><p class="empty">Loading…</p></main>`; $("#bk").onclick = camPage;
+  try { const { rows } = await api("gate"), inn = rows.filter((r) => !r.out_at), out = rows.filter((r) => r.out_at);
+    const L = (a) => `<div class="list">${a.map((r) => `<div class="item"><img src="${h(r.photo)}" alt="" loading="lazy"><div><b>${h(r.label)}</b></div><div class="t">${tm(r.in_at)}${r.out_at ? "<br>" + tm(r.out_at) : ""}</div></div>`).join("") || `<p class="empty">No one / कोई नहीं</p>`}</div>`;
+    if ($("#m")) $("#m").innerHTML = `<h2>Still inside / अंदर हैं: ${inn.length}</h2>${L(inn)}<h2>Gone / चले गए: ${out.length}</h2>${L(out)}`;
+  } catch (e) { oops(e); }
+}
+
+/* ---------- owner ---------- */
+let CF, tab = "day", F = { site: "", date: ymd(Date.now()), from: ymd(Date.now()).slice(0, 8) + "01", to: ymd(Date.now()) }, seq = 0;
+async function ownerApp() {
+  CF = await api("config").catch((e) => (oops(e), null)); if (!CF) return;
+  if (!CF.sites.length) tab = "set";
+  $("#app").innerHTML = `<div class="bar"><div><b>MakeOver Gate</b><small>Owner</small></div><button id="lo">Sign out</button></div><nav class="tabs">${[["day", "Day"], ["reg", "Hajri"], ["ids", "Workers"], ["set", "Setup"]].map(([k, l]) => `<button data-k="${k}">${l}</button>`).join("")}</nav><main id="m"></main>`;
+  $("#lo").onclick = async () => { await api("logout").catch(() => {}); store.set("gate", null); start(); };
+  $$(".tabs button").forEach((b) => b.onclick = () => { tab = b.dataset.k; draw(); }); draw();
+}
+const draw = () => { $$(".tabs button").forEach((b) => b.dataset.k === tab ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")); ({ day: dayTab, reg: regTab, ids: idsTab, set: setTab })[tab]().catch(oops); };
+const siteSel = (all) => `<label>Site<select id="fs">${all ? `<option value="">All sites</option>` : ""}${CF.sites.map((s) => `<option value="${s.id}" ${s.id == F.site ? "selected" : ""}>${h(s.name)}${s.active ? "" : " (closed)"}</option>`).join("")}</select></label>`;
+const late16 = (r, now) => !r.out_at && new Date(now) - new Date(r.in_at) > 16 * 36e5;
+function hrs(rows) { // hours of one worker on one day; lunch is cut once
+  let m = 0; for (const r of rows) if (r.out_at) m += (new Date(r.out_at) - new Date(r.in_at)) / 6e4;
+  const s = CF.settings; if (rows.length === 1 && m > s.lunch_after * 60) m -= s.lunch_min; return Math.max(0, m / 60);
+}
+async function dayTab() {
+  const n = ++seq; const m = $("#m"); m.innerHTML = `<div class="row">${siteSel(1)}<label>Date<input type="date" id="fd" value="${F.date}" max="${ymd(Date.now())}"></label></div><div id="o" class="stack"><p class="empty">Loading…</p></div>`;
+  $("#fs").onchange = (e) => { F.site = e.target.value; draw(); }; $("#fd").onchange = (e) => { if (e.target.value) { F.date = e.target.value; draw(); } };
+  const { rows, refused, now } = await api("report", { from: F.date, to: F.date, site_id: F.site || null, photos: 1 }); if (n !== seq) return;
+  const uniq = (f) => new Set(rows.filter(f).map((r) => r.worker_id)).size, inside = uniq((r) => !r.out_at && !late16(r, now)), sn = Object.fromEntries(CF.sites.map((s) => [s.id, s.name]));
+  $("#o").innerHTML = `<div class="nums"><div><b>${uniq(() => 1)}</b><span>Came</span></div><div><b>${inside}</b><span>Inside now</span></div>${Object.keys(TR).map((t) => `<div><b>${uniq((r) => r.trade === t)}</b><span>${TR[t]}s</span></div>`).join("")}<div><b>${uniq((r) => r.is_new)}</b><span>New IDs</span></div></div>
+   <div class="list">${rows.map((r, i) => `<button class="item" data-i="${i}"><img src="${h(r.in_photo)}" alt="" loading="lazy"><div><b>${h(r.label)}</b>${r.name ? " · " + h(r.name) : ""}${F.site ? "" : `<small>${h(sn[r.site_id])}</small>`}<div>${tags(r, now)}</div></div><div class="t">${tm(r.in_at)} → ${tm(r.out_at)}<br><b>${r.out_at ? ((new Date(r.out_at) - new Date(r.in_at)) / 36e5).toFixed(1) + " h" : ""}</b></div></button>`).join("") || `<p class="empty">No one was marked on this date.</p>`}</div>
+   ${refused.length ? `<h2>Refused, not counted (${refused.length})</h2><p class="hint">Nothing to do here. Open one only if a worker complains that the app does not accept him.</p><div class="list">${refused.map((r, i) => `<button class="item" data-r="${i}">${r.photo ? `<img src="${h(r.photo)}" alt="" loading="lazy">` : ""}<div><b>${h(r.reason)}</b><small>${h(r.who)} · ${h(r.site)}</small></div><div class="t">${tm(r.at)}${r.kind === "place" ? "<br>" + (r.m >= 1000 ? (r.m / 1000).toFixed(1) + " km" : r.m + " m") + " away" : r.solved ? "<br>Settled" : ""}</div></button>`).join("")}</div>` : ""}`;
+  $$("#o [data-r]").forEach((b) => b.onclick = () => refSheet(refused[b.dataset.r]));
+  $$("#o [data-i]").forEach((b) => b.onclick = () => shiftSheet(rows[b.dataset.i], now));
+}
+function refSheet(r) {
+  const f = (p, l) => p ? `<figure><img src="${h(p)}" alt="${l}"><figcaption>${l}</figcaption></figure>` : "", open = r.kind === "face" && !r.solved;
+  sheet(`<h2>${h(r.reason)}</h2><div class="pair">${f(r.photo, "Refused " + tm(r.at))}${f(r.nphoto, h(r.near_label || ""))}</div>${open ? `<button class="btn" id="sm">Same person as ${h(r.near_label)}</button><div class="row"><label>Different person: his work<select id="tw">${Object.keys(TR).map((t) => `<option value="${t}">${TR[t]}</option>`).join("")}</select></label><button class="btn" id="df">Give new ID</button></div><p class="hint">After this he is checked at the gate again. This entry itself stays uncounted.</p>` : ""}<button class="btn" data-x>Close</button>`);
+  if (open) { $("#sm").onclick = busy($("#sm"), async () => { await api("settle", { id: r.id, same: 1 }); shut(); draw(); }); $("#df").onclick = busy($("#df"), async () => { await api("settle", { id: r.id, trade: $("#tw").value }); shut(); draw(); }); }
+}
+const tags = (r, now) => (r.is_new ? `<span class="tag">New ID</span>` : "") + (r.review ? `<span class="tag o">${h(r.review)}</span>` : "") + (late16(r, now) ? `<span class="tag r">No exit photo</span>` : r.out_at ? "" : `<span class="tag g">Inside</span>`) + (r.edited ? `<span class="tag">Edited by owner</span>` : "");
+function shiftSheet(r, now) {
+  const fig = (p, t, m, l) => `<figure>${p ? `<img src="${h(p)}" alt="${l} photo">` : `<div class="none">No photo</div>`}<figcaption>${l} ${tm(t)}${m != null ? ` · ${m} m from site point` : ""}</figcaption></figure>`;
+  const loc = (d) => new Date(new Date(d).getTime() + 198e5).toISOString().slice(0, 16);
+  sheet(`<div><div class="who">${h(r.label)}</div>${tags(r, now)}</div><div class="pair">${fig(r.in_photo, r.in_at, r.in_m, "IN")}${fig(r.out_photo, r.out_at, r.out_m, "OUT")}</div><form class="row" id="fx"><label>Correct the exit time<input type="datetime-local" id="ft" value="${loc(r.out_at || r.in_at)}" required></label><button class="btn">Save time</button></form><div class="pair"><button class="btn bad" id="vd">Remove entry</button><button class="btn" data-x>Close</button></div>`);
+  $("#fx").onsubmit = (e) => busy($("#fx button"), async () => { await api("shift_fix", { id: r.id, out_at: $("#ft").value + ":00+05:30" }); shut(); draw(); })(e);
+  const v = $("#vd"); v.onclick = () => { if (!v.dataset.s) { v.dataset.s = 1; v.textContent = "Tap again to remove"; return; } busy(v, async () => { await api("shift_fix", { id: r.id, void: 1 }); shut(); draw(); })(); };
+}
+async function regTab() {
+  const n = ++seq; if (!F.site && CF.sites[0]) F.site = CF.sites[0].id;
+  $("#m").innerHTML = `<div class="row">${siteSel()}<label>From<input type="date" id="a" value="${F.from}"></label><label>To<input type="date" id="b" value="${F.to}"></label><button class="btn p" id="dl" disabled>Download for Excel</button></div><div id="o"><p class="empty">Loading…</p></div>`;
+  $("#fs").onchange = (e) => { F.site = e.target.value; draw(); }; $("#a").onchange = (e) => { if (e.target.value) { F.from = e.target.value; draw(); } }; $("#b").onchange = (e) => { if (e.target.value) { F.to = e.target.value; draw(); } };
+  if (!F.site) return $("#o").innerHTML = `<p class="empty">Add a site in Setup first.</p>`;
+  const { rows, now } = await api("report", { from: F.from, to: F.to, site_id: F.site }); if (n !== seq) return;
+  const W = new Map(), days = []; for (let d = Date.parse(F.from); d <= Date.parse(F.to); d += 864e5) days.push(new Date(d).toISOString().slice(0, 10));
+  for (const r of rows) { let w = W.get(r.worker_id); if (!w) W.set(r.worker_id, w = { r, d: {} }); (w.d[r.day] ||= []).push(r); }
+  const H = CF.settings.hajri_hours, o = Object.keys(TR), list = [...W.values()].sort((x, y) => o.indexOf(x.r.trade) - o.indexOf(y.r.trade) || x.r.num - y.r.num);
+  for (const w of list) { w.h = 0; w.miss = 0; w.c = days.map((d) => { const s = w.d[d]; if (!s) return ""; const v = hrs(s); w.h += v; if (s.some((r) => late16(r, now))) { w.miss++; return "?"; } return s.some((r) => !r.out_at) ? "in" : v.toFixed(1); }); w.p = Object.keys(w.d).length; w.j = w.h / H; }
+  const cols = days.map((d, i) => i).filter((i) => list.some((w) => w.c[i]));
+  $("#o").innerHTML = list.length ? `<div class="list scroll"><table><thead><tr><th>ID</th><th>Hajri</th><th>Days</th><th>Hours</th>${cols.map((i) => `<th>${dm(days[i])}</th>`).join("")}</tr></thead><tbody>${list.map((w) => `<tr><td><b>${h(w.r.label)}</b>${w.r.name ? "<br>" + h(w.r.name) : ""}</td><td><b>${w.j.toFixed(2)}</b></td><td>${w.p}</td><td>${w.h.toFixed(1)}</td>${cols.map((i) => `<td class="${w.c[i] === "?" ? "z" : ""}">${w.c[i]}</td>`).join("")}</tr>`).join("")}</tbody></table></div><p class="hint" style="margin-top:10px">Daily columns are hours. 1 hajri = ${H} hours${CF.settings.lunch_min ? `, after cutting ${CF.settings.lunch_min} min lunch on days over ${CF.settings.lunch_after} hours` : ""}. <b>?</b> means no exit photo, counted as 0 until you enter the time in Day.</p>` : `<p class="empty">No attendance in these dates.</p>`;
+  const b = $("#dl"); b.disabled = !list.length; b.onclick = () => {
+    const q = (v) => `"${String(v ?? "").replace(/^([=+@-])/, "'$1").replace(/"/g, '""')}"`, s = CF.sites.find((x) => x.id == F.site).name;
+    const L = [["ID", "Name", "Hajri", "Days", "Hours", "No exit photo", ...days.map(dm)], ...list.map((w) => [w.r.label, w.r.name, w.j.toFixed(2), w.p, w.h.toFixed(1), w.miss, ...w.c]), [], ["ID", "Date", "IN", "OUT", "Hours at site"], ...rows.slice().reverse().map((r) => [r.label, r.day, tm(r.in_at), tm(r.out_at), r.out_at ? ((new Date(r.out_at) - new Date(r.in_at)) / 36e5).toFixed(2) : ""])];
+    const a = document.createElement("a"); a.href = URL.createObjectURL(new Blob(["\ufeff" + L.map((x) => x.map(q).join(",")).join("\r\n")], { type: "text/csv" })); a.download = `Hajri ${s.replace(/[^\p{L}\p{N} ]/gu, "")} ${F.from} to ${F.to}.csv`; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000);
+  };
+}
+async function idsTab() {
+  const n = ++seq; if (!F.site && CF.sites[0]) F.site = CF.sites[0].id;
+  $("#m").innerHTML = `<div class="row">${siteSel()}</div><div id="o"><p class="empty">Loading…</p></div>`; $("#fs").onchange = (e) => { F.site = e.target.value; draw(); };
+  if (!F.site) return $("#o").innerHTML = `<p class="empty">Add a site in Setup first.</p>`;
+  const { rows } = await api("workers", { site_id: F.site }); if (n !== seq) return;
+  rows.sort((a, b) => !!b.review - !!a.review);
+  $("#o").innerHTML = `<div class="list">${rows.map((w, i) => `<button class="item" data-i="${i}"><img src="${h(w.photo)}" alt="" loading="lazy"><div><b>${h(w.label)}</b>${w.name ? " · " + h(w.name) : ""}${w.review ? `<br><span class="tag o">${h(w.review)}</span>` : ""}</div><div class="t">${w.days} day${w.days === 1 ? "" : "s"}<small>last ${w.last ? dm(ymd(w.last)) : "–"}</small></div></button>`).join("") || `<p class="empty">IDs appear here after the first photos.</p>`}</div>`;
+  $$("#o [data-i]").forEach((b) => b.onclick = () => { const w = rows[b.dataset.i];
+    sheet(`<div class="item" style="padding:0"><img src="${h(w.photo)}" alt="" style="width:120px;height:150px"><div><div class="who">${h(w.label)}</div>${w.review ? `<span class="tag o">${h(w.review)}</span>` : ""}</div></div><form id="wf" class="stack"><div class="row"><label>Work<select id="wt">${Object.keys(TR).map((t) => `<option value="${t}" ${t === w.trade ? "selected" : ""}>${TR[t]}</option>`).join("")}</select></label><label>Name (optional)<input id="wn" value="${h(w.name)}" maxlength="60"></label></div><button class="btn p">Save</button></form><form id="mf" class="stack"><label>Same person as another ID? Join them<select id="mi"><option value="">Choose the ID to keep</option>${rows.filter((x) => x.id !== w.id).map((x) => `<option value="${x.id}">${h(x.label)}${x.name ? " · " + h(x.name) : ""}</option>`).join("")}</select></label><p class="hint">All days move to the ID you keep. This cannot be undone.</p><button class="btn">Join IDs</button></form><button class="btn" data-x>Close</button>`);
+    $("#wf").onsubmit = (e) => busy($("#wf button"), async () => { await api("worker_save", { id: w.id, trade: $("#wt").value, name: $("#wn").value }); shut(); draw(); })(e);
+    $("#mf").onsubmit = (e) => busy($("#mf button"), async () => { if (!$("#mi").value) throw new Error("Choose the ID to keep."); await api("merge", { id: w.id, into: +$("#mi").value }); shut(); draw(); toast("IDs joined"); })(e); });
+}
+async function setTab() {
+  ++seq; CF = await api("config"); if (tab !== "set") return; const s = CF.settings;
+  $("#m").innerHTML = `<div class="two"><section class="stack"><h2>Sites</h2><div class="list">${CF.sites.map((x) => `<button class="item" data-s="${x.id}"><div><b>${h(x.name)}</b><small>${x.workers} IDs · photos accepted within ${x.radius_m} m</small>${x.active ? "" : `<span class="tag">Closed</span>`}${x.lat == null ? `<span class="tag r">Location not set</span>` : ""}</div></button>`).join("") || `<p class="empty">Add your first site.</p>`}</div><button class="btn p" id="as">Add site</button></section>
+  <section class="stack"><h2>Supervisors</h2><div class="list">${CF.sups.map((x) => `<button class="item" data-u="${x.id}"><div><b>${h(x.name)}</b><small>${h(CF.sites.find((y) => y.id === x.site_id)?.name)}</small>${x.joined ? `<span class="tag g">Phone linked</span>` : `<span class="tag o">Send link</span>`}</div></button>`).join("") || `<p class="empty">Add the supervisor who will take photos.</p>`}</div><button class="btn p" id="au" ${CF.sites.length ? "" : "disabled"}>Add supervisor</button></section></div>
+  <form class="card stack" id="hf"><h2>Hajri rule</h2><div class="row"><label>Hours in 1 hajri<input id="h1" type="number" step="0.5" value="${s.hajri_hours}"></label><label>Lunch cut (minutes)<input id="h2" type="number" value="${s.lunch_min}"></label><label>Cut lunch if day is over (hours)<input id="h3" type="number" step="0.5" value="${s.lunch_after}"></label></div><button class="btn">Save rule</button></form>`;
+  $$("[data-s]").forEach((b) => b.onclick = () => siteSheet(CF.sites.find((x) => x.id == b.dataset.s))); $("#as").onclick = () => siteSheet({ radius_m: 150, active: true });
+  $$("[data-u]").forEach((b) => b.onclick = () => supSheet(CF.sups.find((x) => x.id == b.dataset.u))); $("#au").onclick = () => supSheet({});
+  $("#hf").onsubmit = (e) => busy($("#hf button"), async () => { await api("settings", { hajri_hours: $("#h1").value, lunch_min: $("#h2").value, lunch_after: $("#h3").value }); toast("Saved"); draw(); })(e);
+}
+function siteSheet(x) {
+  sheet(`<form id="sf" class="stack"><h2>${x.id ? "Edit site" : "Add site"}</h2><label>Site name<input id="n" value="${h(x.name)}" required maxlength="60"></label><label>Location (latitude, longitude)<input id="ll" value="${x.lat == null ? "" : x.lat + ", " + x.lng}" placeholder="18.95670, 72.83160"></label><button type="button" class="btn" id="here">I am at the site: use my location</button><p class="hint">From the office: long-press the gate in Google Maps, copy the two numbers and paste them here.</p><label>Accept photos within (metres)<input id="r" type="number" min="30" max="2000" value="${x.radius_m}" required></label>${x.id ? `<label>Status<select id="ac"><option value="1">Running</option><option value="0" ${x.active ? "" : "selected"}>Closed</option></select></label>` : ""}<button class="btn p" id="sv">Save site</button><button type="button" class="btn" data-x>Cancel</button></form>`);
+  $("#here").onclick = busy($("#here"), async () => { pos = null; const p = await freshPos(); $("#ll").value = p.lat.toFixed(6) + ", " + p.lng.toFixed(6); toast(p.acc > 60 ? `GPS is only accurate to ${Math.round(p.acc)} m. Try again in the open.` : `Location set, accurate to ${Math.round(p.acc)} m`, p.acc > 60 ? "bad" : ""); });
+  $("#sf").onsubmit = (e) => busy($("#sv"), async () => { const v = $("#ll").value.trim(), g = v.split(/[,\s]+/); if (v && g.length !== 2) throw new Error("Paste two numbers, like 18.95670, 72.83160"); await api("site_save", { id: x.id, name: $("#n").value, lat: v ? g[0] : null, lng: v ? g[1] : null, radius_m: $("#r").value, active: $("#ac")?.value !== "0" }); shut(); draw(); })(e);
+}
+function supSheet(x) {
+  sheet(`<form id="uf" class="stack"><h2>${x.id ? h(x.name) : "Add supervisor"}</h2><label>Name<input id="n" value="${h(x.name)}" required maxlength="60"></label><label>Site<select id="st">${CF.sites.filter((s) => s.active || s.id === x.site_id).map((s) => `<option value="${s.id}" ${s.id === x.site_id ? "selected" : ""}>${h(s.name)}</option>`).join("")}</select></label><button class="btn p" id="sv">${x.id ? "Save" : "Save and make link"}</button></form>${x.id ? `<button class="btn" id="lk">${x.joined ? "New phone: make a new link" : "Make link for WhatsApp"}</button><button class="btn bad" id="rm">Remove supervisor</button>` : ""}<button class="btn" data-x>Close</button>`);
+  $("#uf").onsubmit = (e) => busy($("#sv"), async () => { const r = await api("sup_save", { id: x.id, name: $("#n").value, site_id: +$("#st").value }); shut(); draw(); if (!x.id) linkSheet(r.id); })(e);
+  if (x.id) { $("#lk").onclick = () => linkSheet(x.id); const v = $("#rm"); v.onclick = () => { if (!v.dataset.s) { v.dataset.s = 1; v.textContent = "Tap again to remove"; return; } busy(v, async () => { await api("sup_remove", { id: x.id }); shut(); draw(); })(); }; }
+}
+async function linkSheet(id) {
+  try { const r = await api("sup_link", { id }), u = location.origin + location.pathname + "#join=" + r.code, t = `MakeOver attendance app for ${r.name}. Open on your phone / अपने फोन पर खोलें: ${u}`;
+    sheet(`<h2>Link for ${h(r.name)}</h2><input id="lu" readonly value="${h(u)}"><p class="hint">Works once, on one phone, within 3 days. When it is used, any earlier phone stops working.</p><a class="btn p" style="text-align:center;text-decoration:none" href="https://wa.me/?text=${encodeURIComponent(t)}" target="_blank" rel="noopener">Send on WhatsApp</a><button class="btn" id="cp">Copy link</button><button class="btn" data-x>Close</button>`);
+    $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(t); toast("Copied"); } catch { $("#lu").select(); } }; } catch (e) { oops(e); }
+}
+start();
+</script></body></html>
