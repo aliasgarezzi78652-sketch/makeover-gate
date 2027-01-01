@@ -38,6 +38,7 @@ input,select{width:100%;padding:11px;border:1px solid #aaa69f;border-radius:9px;
 .shut{width:82px;height:82px;border-radius:50%;border:5px solid #fff;background:var(--brand);margin:0 18px}.shut:disabled{opacity:.4}
 .say{position:absolute;left:14px;right:14px;bottom:130px;text-align:center;background:rgba(17,17,17,.78);padding:9px 12px;border-radius:10px;font-weight:600}
 .cue{position:absolute;left:0;right:0;top:18%;text-align:center;pointer-events:none}.cue b{display:block;font-size:150px;line-height:1;color:#fff;text-shadow:0 0 14px #000,0 0 4px #000}.cue span{display:inline-block;margin-top:8px;background:rgba(17,17,17,.82);padding:9px 14px;border-radius:10px;font-weight:700;font-size:18px}
+.help{position:absolute;left:14px;right:14px;top:84px;background:var(--card);color:var(--ink);border-radius:14px;padding:18px;z-index:2}.help p{margin:10px 0 16px}.help small{display:block;margin-top:10px;color:var(--dim)}
 /* sheet */
 #sheet{position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:9;display:flex;align-items:end;justify-content:center}
 #sheet>div{background:var(--card);width:100%;max-width:560px;max-height:94dvh;overflow:auto;border-radius:18px 18px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));display:grid;gap:14px}
@@ -69,7 +70,7 @@ async function api(a, b = {}) {
   const body = JSON.stringify({ a, token: store.get("gate"), ...b });
   try { const s = await sigFor(body); r = await fetch(window.GATE_API, { method: "POST", headers: { "Content-Type": "application/json", ...(s && { "x-sig": s }) }, body, signal: c.signal }); j = await r.json(); }
   catch { throw Object.assign(new Error("No internet. Nothing was saved. Try again. / इंटरनेट नहीं है"), { code: "net" }); } finally { clearTimeout(t); }
-  if (!r.ok) { if (j.code === "login") { store.set("gate", null); stopCam(); start(); } throw Object.assign(new Error(j.error || "Something went wrong."), j); }
+  if (!r.ok) { if (j.code === "login" && a !== "me") { store.set("gate", null); stopCam(); start(); } throw Object.assign(new Error(j.error || "Something went wrong."), j); }
   return j;
 }
 let tt; function toast(m, cls = "", ms = 2600) { const t = $("#toast"); t.textContent = m; t.className = cls; t.hidden = false; clearTimeout(tt); tt = setTimeout(() => t.hidden = true, ms); }
@@ -85,14 +86,17 @@ async function start() {
   if (m) {
     history.replaceState(null, "", location.pathname);
     if (m[1] === "owner") return ownerSetup(m[2]);
+    // opened again on a phone that is already linked: just carry on
+    if (store.get("gate")) { try { const x = await api("me"); if (x.role === "supervisor") { ME = x; return camPage(); } } catch (e) { if (e.code === "net") { toast(e.message, "bad", 5000); } } }
     return joinPage(m[2]);
   }
   if (!store.get("gate")) return loginPage();
-  try { ME = await api("me"); } catch (e) { if (e.code !== "login") $("#app").innerHTML = `<p class="load">${h(e.message)}<br><br><button class="btn p" onclick="start()">Try again</button></p>`; return; }
+  try { ME = await api("me"); } catch (e) { if (e.code === "login") { store.set("gate", null); return loginPage(); } $("#app").innerHTML = `<p class="load">${h(e.message)}<br><br><button class="btn p" onclick="start()">Try again</button></p>`; return; }
   ME.role === "owner" ? ownerApp() : camPage();
 }
+const INAPP = /; wv\)|FBAN|FBAV|Instagram|WhatsApp/i.test(navigator.userAgent);
 function joinPage(code) { // a tap is needed, so a link preview can never use up the link
-  $("#app").innerHTML = `<div class="bar"><b>MakeOver Gate</b></div><main><h1>Use this phone for attendance?</h1><p>This link works on one phone only.<br>यह लिंक सिर्फ एक फोन पर चलेगा।</p><button class="btn p big" id="j">Yes, use this phone / हाँ</button></main>`;
+  $("#app").innerHTML = `<div class="bar"><b>MakeOver Gate</b></div><main><h1>Use this phone for attendance?</h1><p>This link works on one phone only.<br>यह लिंक सिर्फ एक फोन पर चलेगा।</p>${INAPP ? `<p class="card"><b>First open this in Chrome.</b><br>Tap ⋮ or ⋯ at the top and choose "Open in Chrome". The camera does not work inside WhatsApp, Facebook or Instagram.<br>पहले Chrome में खोलें।</p>` : ""}<button class="btn p big" id="j">Yes, use this phone / हाँ</button></main>`;
   $("#j").onclick = busy($("#j"), async () => { const r = await api("join", { code, key: await newKey() }); navigator.storage?.persist?.().catch(() => {}); store.set("gate", r.token); start(); });
 }
 function ownerSetup(code) {
@@ -120,21 +124,35 @@ const loadFace = () => faceP ||= (async () => {
 
 function stopCam() { stream?.getTracks().forEach((t) => t.stop()); stream = null; if (watch != null) navigator.geolocation.clearWatch(watch); watch = null; pos = null; wake?.release?.().catch(() => {}); wake = null; }
 async function camPage() {
-  $("#app").innerHTML = `<div class="cam"><div class="top"><div><b>${h(ME.site?.name || "No site")}</b><small>${h(ME.name)}</small></div><span class="gps" id="gps">GPS…</span></div><video id="v" playsinline muted autoplay></video><div class="cue" id="cue" hidden></div><div class="say" id="say">Getting ready… / तैयार हो रहा है…</div><div class="foot"><button class="s" id="ls">Today's list<br>आज की लिस्ट</button><button class="shut" id="go" aria-label="Start check" disabled></button><button class="s" id="fl">Turn camera<br>कैमरा बदलें</button></div></div>`;
+  $("#app").innerHTML = `<div class="cam"><div class="top"><div><b>${h(ME.site?.name || "No site")}</b><small>${h(ME.name)}</small></div><span class="gps" id="gps">GPS…</span></div><video id="v" playsinline muted autoplay></video><div class="cue" id="cue" hidden></div><div class="help" id="help" hidden></div><div class="say" id="say">Getting ready… / तैयार हो रहा है…</div><div class="foot"><button class="s" id="ls">Today's list<br>आज की लिस्ट</button><button class="shut" id="go" aria-label="Start check" disabled></button><button class="s" id="fl">Turn camera<br>कैमरा बदलें</button></div></div>`;
   $("#ls").onclick = () => { stopCam(); listPage(); };
   $("#fl").onclick = () => { facing = facing === "user" ? "environment" : "user"; store.set("facing", facing); openCam().catch(() => {}); };
   $("#go").onclick = snap;
   const say = (t) => { const s = $("#say"); if (s) { s.hidden = !t; s.textContent = t || ""; } };
   const gps = () => { const g = $("#gps"); if (!g) return; const ok = pos && Date.now() - pos.t < 180000 && pos.acc <= 200; g.className = "gps" + (ok ? " ok" : ""); g.textContent = ok ? "GPS on" : pos ? "GPS weak" : "GPS…"; };
-  if (watch == null) watch = navigator.geolocation.watchPosition((p) => { pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; gps(); }, (e) => { if (e.code === 1) { say("Allow location for this app, then reopen. / लोकेशन चालू करें"); const g = $("#gps"); if (g) g.textContent = "GPS off"; } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
-  try { await openCam(); } catch { return say("Allow the camera for this app, then reopen. / कैमरा चालू करें"); }
+  // camera first, then location: two permission boxes at once confuse people, and some phones drop one
+  if (!stream?.active) { try { await openCam(); } catch (e) { return camHelp(e); } } else await openCam().catch(() => {});
+  if (!$("#v")) return;
+  if (watch == null) watch = navigator.geolocation.watchPosition((p) => { pos = { lat: p.coords.latitude, lng: p.coords.longitude, acc: p.coords.accuracy, t: Date.now() }; gps(); }, (e) => { if (e.code === 1) { say("Location is blocked. Tap the icon left of the web address, Permissions, Location: Allow. Then reopen. / लोकेशन चालू करें"); const g = $("#gps"); if (g) g.textContent = "GPS off"; } }, { enableHighAccuracy: true, maximumAge: 5000, timeout: 30000 });
   try { wake = await navigator.wakeLock?.request("screen"); } catch {}
   try { say("Loading face check (first time only, about 14 MB)… / रुकिए…"); await loadFace(); } catch { say("Face check did not load. Check internet and reopen."); return; }
   if (!$("#go")) return; $("#go").disabled = false; say("Press the button. The person turns his head as the arrow shows. / बटन दबाएँ, तीर की तरफ सिर घुमाएँ");
 }
+async function camHelp(e) {
+  const s = $("#say"), b = $("#help"); if (!b) return; if (s) s.hidden = true;
+  let st = ""; try { st = (await navigator.permissions.query({ name: "camera" })).state; } catch {}
+  const why = INAPP ? ["Open this in Chrome", `Tap ⋮ at the top and choose "Open in Chrome".<br>इसे Chrome में खोलें।`]
+    : e.name === "NotReadableError" || e.name === "AbortError" ? ["Camera is busy", "Close other apps that use the camera (video call, camera app), then press the button.<br>दूसरे कैमरा ऐप बंद करें।"]
+    : e.name === "NotFoundError" || !navigator.mediaDevices ? ["No camera found", "This browser cannot use the camera. Open this address in Chrome.<br>Chrome में खोलें।"]
+    : st === "denied" ? ["Camera is blocked", `1. Tap the icon at the left of the web address at the top.<br>2. Tap <b>Permissions</b> and turn on <b>Camera</b> and <b>Location</b>.<br>3. Press the button below.<br>If Camera is not listed there: phone Settings → Apps → Chrome → Permissions → Camera → Allow.<br>ऊपर पते के पास वाले निशान से कैमरा चालू करें।`]
+    : ["Turn on the camera", `Press the button, then choose <b>Allow</b> or <b>While using the app</b>.<br>बटन दबाएँ और Allow चुनें।`];
+  b.innerHTML = `<h2>${why[0]}</h2><p>${why[1]}</p><button class="btn p big" id="camon">Turn on camera / कैमरा चालू करें</button><small>${h(e.name || "Error")}${st ? " · " + st : ""}</small>`; b.hidden = false;
+  $("#camon").onclick = () => { stopCam(); camPage(); };
+}
 async function openCam() {
   stream?.getTracks().forEach((t) => t.stop());
-  const s = await navigator.mediaDevices.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } } });
+  const md = navigator.mediaDevices; if (!md) throw Object.assign(new Error("no camera"), { name: "NotFoundError" });
+  let s; try { s = await md.getUserMedia({ audio: false, video: { facingMode: facing, width: { ideal: 1280 }, height: { ideal: 960 } } }); } catch (e) { if (e.name !== "OverconstrainedError" && e.name !== "NotReadableError") throw e; s = await md.getUserMedia({ audio: false, video: true }); }
   const v = $("#v"); if (!v) return s.getTracks().forEach((t) => t.stop()); stream = s; v.srcObject = s; v.style.transform = facing === "user" ? "scaleX(-1)" : ""; await v.play().catch(() => {});
 }
 document.addEventListener("visibilitychange", () => { if (!document.hidden && $(".cam") && stream && !stream.active) openCam().catch(() => {}); });
